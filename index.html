@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahril Project | Excalibur of Darkness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #0a0a1a 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Developer Watermark */
+        body::before {
+            content: "⚡ Fahril Project 🔐";
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            font-family: monospace;
+            font-size: 10px;
+            color: rgba(0, 255, 157, 0.4);
+            background: rgba(10, 14, 39, 0.6);
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 1000;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+
+        /* Developer Badge */
+        .dev-badge {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #00ff9d;
+            border: 1px solid #00ff9d;
+            z-index: 1000;
+            white-space: nowrap;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+
+        .dev-badge a {
+            color: #00ff9d;
+            text-decoration: none;
+        }
+
+        /* Main Container */
+        .sword-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Pedang */
+        .blade {
+            position: absolute;
+            bottom: 100px;
+            left: 135px;
+            width: 30px;
+            height: 200px;
+            background: linear-gradient(90deg, #a020f0, #4a0080, #a020f0);
+            clip-path: polygon(30% 0%, 70% 0%, 90% 100%, 10% 100%);
+            box-shadow: 0 0 30px #a020f0, 0 0 60px #4a0080;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Rune di Pedang */
+        .blade::after {
+            content: "⚡";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            text-shadow: 0 0 5px #a020f0;
+            letter-spacing: 0;
+        }
+
+        .guard {
+            position: absolute;
+            bottom: 100px;
+            left: 110px;
+            width: 80px;
+            height: 15px;
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            border-radius: 5px;
+            box-shadow: 0 0 15px gold;
+        }
+
+        /* Detail Guard */
+        .guard::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 10px;
+            width: 60px;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, gold, transparent);
+            border-radius: 5px;
+        }
+
+        .handle {
+            position: absolute;
+            bottom: 50px;
+            left: 140px;
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(90deg, #8B4513, #5c2e0a, #8B4513);
+            border-radius: 5px;
+        }
+
+        /* Binding di gagang */
+        .handle::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ffd700;
+        }
+
+        .handle::after {
+            content: "";
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ffd700;
+        }
+
+        .pommel {
+            position: absolute;
+            bottom: 40px;
+            left: 143px;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, #ffd700, #b8860b);
+            border-radius: 50%;
+            box-shadow: 0 0 20px gold;
+        }
+
+        /* Animasi */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px #a020f0, 0 0 40px #4a0080; }
+            100% { box-shadow: 0 0 50px #da70d6, 0 0 90px #8a2be2; }
+        }
+
+        /* Title */
+        .title {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: monospace;
+            color: #a020f0;
+            text-shadow: 0 0 10px purple;
+            letter-spacing: 3px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            position: absolute;
+            bottom: -85px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: monospace;
+            color: rgba(160, 32, 240, 0.6);
+            text-shadow: 0 0 5px purple;
+            letter-spacing: 2px;
+            font-size: 9px;
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #a020f0;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 3s infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-30px); }
+            100% { opacity: 0; transform: translateY(-60px); }
+        }
+
+        /* Credit Footer */
+        .footer {
+            position: fixed;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: monospace;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .sword-container {
+                transform: scale(0.85);
+            }
+            .dev-badge {
+                font-size: 8px;
+                padding: 4px 12px;
+                top: 10px;
+            }
+            .title {
+                font-size: 11px;
+                bottom: -55px;
+            }
+            .subtitle {
+                font-size: 7px;
+                bottom: -75px;
+            }
+        }
+
+        /* Glow Effect on Hover */
+        .sword-container:hover .blade {
+            animation: glow 0.5s ease-in-out infinite alternate;
+        }
+
+        .sword-container:hover .title {
+            text-shadow: 0 0 20px #a020f0;
+            color: #da70d6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Developer Badge -->
+    <div class="dev-badge">
+        🗡️ Developed by <strong>Fahril</strong> | Cybersecurity & Creative Dev 🗡️
+    </div>
+
+    <div class="sword-container">
+        <div class="blade"></div>
+        <div class="guard"></div>
+        <div class="handle"></div>
+        <div class="pommel"></div>
+        <div class="title">⚔️ EXCALIBUR OF DARKNESS ⚔️</div>
+        <div class="subtitle">✦ Legendary Blade Code by Fahril ✦</div>
+        
+        <!-- Particles -->
+        <div class="particle" style="left: 130px; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 160px; animation-delay: 0.5s;"></div>
+        <div class="particle" style="left: 145px; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 150px; animation-delay: 1.5s;"></div>
+        <div class="particle" style="left: 140px; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 155px; animation-delay: 0.8s;"></div>
+        <div class="particle" style="left: 135px; animation-delay: 1.8s;"></div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Fahril Project | Cybersecurity & Creative Developer | All Rights Reserved</p>
+    </div>
+</body>
+</html>
